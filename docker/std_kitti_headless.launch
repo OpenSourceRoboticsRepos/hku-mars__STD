@@ -1,0 +1,11 @@
+<launch>
+  <!-- Headless copy of launch/demo_kitti.launch: no rviz, paths and loop threshold as arguments. -->
+  <arg name="lidar_path" />
+  <arg name="pose_path" />
+  <arg name="icp_threshold" default="0.0" />
+  <rosparam command="load" file="$(find std_detector)/config/config_kitti.yaml" />
+  <param name="icp_threshold" type="double" value="$(arg icp_threshold)" />
+  <param name="lidar_path" type="string" value="$(arg lidar_path)" />
+  <param name="pose_path" type="string" value="$(arg pose_path)" />
+  <node pkg="std_detector" type="place_recognition_kitti" name="place_recognition_kitti" output="screen" required="true" />
+</launch>
